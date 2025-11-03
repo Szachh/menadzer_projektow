@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lista_projektow.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Label Text="LISTA" FontSize="Large"></Label>
+            <CollectionView SelectionChanged="Klik" SelectionMode="Single" ItemsSource="{Binding Projects}">
+                <CollectionView.ItemTemplate >
+                    <DataTemplate>
+                        <Grid Padding="10" ColumnDefinitions="*, Auto" RowDefinitions="Auto,Auto">
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding Title}" 
+                                   FontSize="Medium"
+                                   FontAttributes="Bold"/>
+                            <Label Grid.Row="0" Grid.Column="1"
+                                   Text="{Binding Difficulty,StringFormat='Trudność: {0}/5'}"
+                                   FontSize="Small"/>
+                            <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Spacing="10">
+                                <Label Text="Technologia: " FontSize="Small"/>
+                                <Label Text="{Binding Technology}" FontSize="Small" FontAttributes="Italic"/>
+                            </HorizontalStackLayout>
+                            <Label Grid.Row="1" Grid.Column="1"
+                                   Text="{Binding Status}"
+                                   FontSize="Small"
+                                   TextColor="{Binding StatusColor}"
+                                   FontAttributes="Bold"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
